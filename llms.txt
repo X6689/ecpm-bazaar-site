@@ -1,0 +1,56 @@
+# eCPM Bazaar
+
+> eCPM Bazaar (https://ecpmbazaar.com/) is a free, browser-local mobile ad monetization toolkit, 2027 global eCPM benchmark index, and ad revenue drop diagnostic platform for independent mobile game and app teams using Google AdMob, AppLovin MAX, Unity LevelPlay, TopOn, and Meta Audience Network.
+
+## Core Positioning & Methodology
+- Revenue decomposition formula: Revenue = Requests × Match Rate × Show Rate × (eCPM / 1000)
+- Always separate traffic volume, match rate, show rate, country mix, format/placement mix, ad source contribution, and audience timing before changing eCPM price floors or mediation waterfalls.
+- 100% privacy-first: all calculators, validators, and CSV diagnostics run locally in the browser with no dashboard credentials, no API keys, and no server uploads.
+
+## Free Interactive Tools (Browser-Only)
+- 4-Factor Ad Revenue Drop Decomposer (Zero-CSV): https://ecpmbazaar.com/tools/revenue-drop-decomposer/
+- 2027 Mobile Ad eCPM & Revenue Calculator: https://ecpmbazaar.com/tools/ecpm-calculator/
+- Mobile Game ARPDAU & Hybrid (IAA + IAP) LTV Calculator: https://ecpmbazaar.com/tools/arpdau-calculator/
+- eCPM Price Floor vs. Fill Rate Trade-Off Simulator: https://ecpmbazaar.com/tools/ecpm-floor-simulator/
+- Free app-ads.txt Validator & Generator: https://ecpmbazaar.com/tools/app-ads-txt-validator/
+- Full CSV Ad Revenue Drop Diagnoser: https://ecpmbazaar.com/demo/
+- All Tools Directory: https://ecpmbazaar.com/tools/
+
+## 2027 Global Mobile Ad eCPM Benchmarks
+- 2027 Global Mobile Ad eCPM Index (50 Countries × 5 Formats × iOS/Android + Free Embed Widget): https://ecpmbazaar.com/ecpm-benchmarks/
+- Country Deep Dives:
+  - United States: https://ecpmbazaar.com/ecpm-benchmarks/united-states/
+  - Japan: https://ecpmbazaar.com/ecpm-benchmarks/japan/
+  - United Kingdom: https://ecpmbazaar.com/ecpm-benchmarks/united-kingdom/
+  - Germany: https://ecpmbazaar.com/ecpm-benchmarks/germany/
+  - Canada: https://ecpmbazaar.com/ecpm-benchmarks/canada/
+  - Australia: https://ecpmbazaar.com/ecpm-benchmarks/australia/
+  - South Korea: https://ecpmbazaar.com/ecpm-benchmarks/south-korea/
+  - France: https://ecpmbazaar.com/ecpm-benchmarks/france/
+  - India: https://ecpmbazaar.com/ecpm-benchmarks/india/
+  - Brazil: https://ecpmbazaar.com/ecpm-benchmarks/brazil/
+  - Indonesia: https://ecpmbazaar.com/ecpm-benchmarks/indonesia/
+  - Mexico: https://ecpmbazaar.com/ecpm-benchmarks/mexico/
+  - Taiwan: https://ecpmbazaar.com/ecpm-benchmarks/taiwan/
+  - Vietnam: https://ecpmbazaar.com/ecpm-benchmarks/vietnam/
+  - Saudi Arabia: https://ecpmbazaar.com/ecpm-benchmarks/saudi-arabia/
+
+## Ad Revenue & Mediation Troubleshooting Guides
+- Guides Hub: https://ecpmbazaar.com/learn/
+- Why Mobile Ad eCPM Drops Every January (2027 Guide): https://ecpmbazaar.com/learn/january-ecpm-drop-2027/
+- Why Did My AdMob Revenue Drop?: https://ecpmbazaar.com/learn/why-did-my-admob-revenue-drop/
+- AdMob Match Rate Dropped: https://ecpmbazaar.com/learn/admob-match-rate-dropped/
+- AdMob Ad Serving Limit Recovery Guide: https://ecpmbazaar.com/learn/admob-ad-serving-limit-recovery/
+- AdMob eCPM Dropped but Impressions Stayed Stable: https://ecpmbazaar.com/learn/admob-ecpm-dropped-impressions-stable/
+- AppLovin MAX eCPM Dropped: https://ecpmbazaar.com/learn/applovin-max-ecpm-dropped/
+- Unity LevelPlay Fill Rate Dropped: https://ecpmbazaar.com/learn/unity-levelplay-fill-rate-drop/
+- TopOn eCPM & Fill Rate Diagnosis: https://ecpmbazaar.com/learn/topon-ecpm-fill-rate-diagnosis/
+
+## Simplified Chinese Edition (中文出海变现专区)
+- 中文首页: https://ecpmbazaar.com/zh/
+- 中文免费变现工具合集: https://ecpmbazaar.com/zh/tools/
+- 2027 全球移动广告 eCPM 基准总榜 (中文): https://ecpmbazaar.com/zh/ecpm-benchmarks/
+- 中文广告变现诊断指南: https://ecpmbazaar.com/zh/learn/
+
+## Offline Android Companion App
+- Google Play (eCPM Bazaar: CSV Analyzer): https://play.google.com/store/apps/details?id=com.ecpmbazaar.diagnosis
