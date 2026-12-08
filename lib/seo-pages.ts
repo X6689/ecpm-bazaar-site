@@ -1,3 +1,5 @@
+import { DEEPENING_UPGRADES_BY_SLUG, NEW_GUIDES_2027, ZH_GUIDE_SLUGS } from "./seo-guides-2027-expansion";
+
 export type SeoGuideMetric = {
   label: string;
   before?: string;
@@ -86,7 +88,7 @@ export const defaultSeoGuideExample: SeoGuideExample = {
   supportingSignals: ["No single metric is enough to identify the cause."]
 };
 
-export const seoGuides: SeoGuide[] = [
+const baseSeoGuides: SeoGuide[] = [
   {
     slug: "why-did-my-admob-revenue-drop",
     title: "Why Did My AdMob Revenue Drop?",
@@ -981,6 +983,16 @@ export const seoGuides: SeoGuide[] = [
     related: ["why-did-my-admob-revenue-drop", "admob-match-rate-dropped", "admob-ecpm-dropped-impressions-stable"]
   }
 ];
+
+export const seoGuides: SeoGuide[] = [
+  ...NEW_GUIDES_2027,
+  ...baseSeoGuides.map((guide) => {
+    const upgrade = DEEPENING_UPGRADES_BY_SLUG[guide.slug];
+    return upgrade ? { ...guide, ...upgrade } : guide;
+  })
+];
+
+export { ZH_GUIDE_SLUGS };
 
 export function getSeoGuide(slug: string) {
   return seoGuides.find((guide) => guide.slug === slug);

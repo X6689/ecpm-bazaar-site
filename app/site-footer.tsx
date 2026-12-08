@@ -1,59 +1,76 @@
 "use client";
 
-import { ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Mail, ShieldCheck, Smartphone } from "lucide-react";
 import type { Lang } from "@/lib/language";
-import { publicContactEmail, publicContactMailto } from "@/lib/site-contact";
+import { googlePlayUtmUrl, publicContactEmail, publicContactMailto } from "@/lib/site-contact";
 
 type SiteFooterProps = {
   lang: Lang;
 };
 
-
 const copy = {
   en: {
     label: "eCPM Bazaar",
-    title: "Diagnose mobile ad revenue changes before changing settings.",
+    title: "2027 mobile ad eCPM benchmarks, free calculators & drop diagnostics.",
     text:
-      "Built for small game and app teams that need a fast read on eCPM, impressions, fill rate, country mix, placement, and ad source performance.",
-    resources: "Resources",
-    trust: "Trust",
+      "Built for indie game and app teams to check 50-country 2027 eCPM ranges, decompose ad revenue drops in seconds, validate app-ads.txt, and diagnose AdMob, AppLovin MAX, Unity LevelPlay, and TopOn reports locally.",
+    resources: "Tools & Benchmarks",
+    trust: "Trust & Companion App",
     contact: "Contact",
-    trustItems: ["Browser-only CSV demo", "Anonymized rows are enough", "No account login or API key required"],
+    trustItems: [
+      "100% browser-local tools & CSV parser",
+      "Zero account login or API keys required",
+      "Bilingual EN / 中文 static routes"
+    ],
+    appCta: "Android App on Google Play",
     links: [
       { label: "Home", href: "/" },
-      { label: "Demo", href: "/demo/" },
+      { label: "Free Tools Hub", href: "/tools/" },
+      { label: "2027 eCPM Benchmarks", href: "/ecpm-benchmarks/" },
+      { label: "4-Factor Drop Decomposer", href: "/tools/revenue-drop-decomposer/" },
+      { label: "eCPM & Revenue Calculator", href: "/tools/ecpm-calculator/" },
+      { label: "app-ads.txt Validator", href: "/tools/app-ads-txt-validator/" },
+      { label: "CSV Diagnoser", href: "/demo/" },
       { label: "CSV templates", href: "/templates/" },
+      { label: "Diagnosis Guides", href: "/learn/" },
       { label: "Cases", href: "/cases/" },
       { label: "Method", href: "/method/" },
-      { label: "Guides", href: "/learn/" },
-      { label: "Free diagnosis", href: "/free-diagnosis/" },
       { label: "FAQ", href: "/faq/" },
-      { label: "Privacy", href: "/privacy/" }
+      { label: "Privacy", href: "/privacy/" },
+      { label: "中文出海专区", href: "/zh/" }
     ],
     emailLabel: "Email",
-    note: "Early validation product. No SDK, no signup wall, no revenue guarantee."
+    note: "Browser-only monetization utility. No SDK, no signup wall, no revenue guarantee."
   },
   zh: {
     label: "eCPM Bazaar",
-    title: "先诊断移动广告收入变化，再决定是否改配置。",
-    text: "面向小型游戏和 App 团队，快速判断变化来自 eCPM、展示量、填充率、国家结构、广告位还是广告源。",
-    resources: "资源",
-    trust: "可信说明",
-    contact: "联系",
-    trustItems: ["CSV Demo 只在浏览器本地运行", "脱敏数据行即可", "不需要账号登录或 API key"],
+    title: "2027 移动广告 eCPM 基准、免费变现工具与收入暴跌诊断。",
+    text: "面向出海手游和独立 App 团队，提供全球 50 国 2027 eCPM 基准、免 CSV 四因子归因拆解器、底价盈亏模拟器、app-ads.txt 校验器，以及 AdMob / AppLovin MAX / Unity LevelPlay / TopOn 本地 CSV 诊断。",
+    resources: "工具与基准导航",
+    trust: "隐私承诺与手机伴侣",
+    contact: "联系我们",
+    trustItems: [
+      "所有计算器与 CSV 均在浏览器本地运行",
+      "无需广告账号登录或 API Key",
+      "中英双语独立静态页面"
+    ],
+    appCta: "Google Play 下载 Android 应用",
     links: [
-      { label: "首页", href: "/" },
-      { label: "演示", href: "/demo/" },
-      { label: "CSV 模板", href: "/templates/" },
-      { label: "案例", href: "/cases/" },
-      { label: "诊断方法", href: "/method/" },
-      { label: "诊断指南", href: "/learn/" },
-      { label: "免费诊断", href: "/free-diagnosis/" },
-      { label: "常见问题", href: "/faq/" },
-      { label: "数据安全", href: "/privacy/" }
+      { label: "中文首页", href: "/zh/" },
+      { label: "免费工具合集", href: "/zh/tools/" },
+      { label: "2027 全球 eCPM 基准", href: "/zh/ecpm-benchmarks/" },
+      { label: "收入暴跌四因子拆解", href: "/zh/tools/revenue-drop-decomposer/" },
+      { label: "eCPM 收益计算器", href: "/zh/tools/ecpm-calculator/" },
+      { label: "app-ads.txt 校验器", href: "/zh/tools/app-ads-txt-validator/" },
+      { label: "完整 CSV 诊断工作台", href: "/demo/" },
+      { label: "CSV 模板下载", href: "/templates/" },
+      { label: "中文排查指南", href: "/zh/learn/" },
+      { label: "常见问题 FAQ", href: "/faq/" },
+      { label: "数据安全与隐私", href: "/privacy/" },
+      { label: "English Version", href: "/" }
     ],
     emailLabel: "邮箱",
-    note: "早期验证产品。不接 SDK，不强制注册，也不承诺收入提升。"
+    note: "纯本地变现诊断与测算工具。不接 SDK，不强制注册，也不承诺收入提升。"
   }
 };
 
@@ -91,6 +108,16 @@ export function SiteFooter({ lang }: SiteFooterProps) {
               </span>
             ))}
           </div>
+          <a
+            className="site-footer-play-link"
+            href={googlePlayUtmUrl("site-footer")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Smartphone size={15} aria-hidden="true" />
+            <span>{t.appCta}</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
 
         <div className="site-footer-column">
@@ -100,12 +127,19 @@ export function SiteFooter({ lang }: SiteFooterProps) {
             <span>{publicContactEmail}</span>
           </a>
           <p>{t.note}</p>
-          <a href="https://whatisnew.today/p/ecpm-bazaar?ref=badge">
+          <a
+            href="https://whatisnew.today/p/ecpm-bazaar?ref=badge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="https://whatisnew.today/badge/ecpm-bazaar.svg?theme=dark"
               alt="eCPM Bazaar on What's New Today"
               width="172"
               height="40"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
             />
           </a>
         </div>

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && npm run check:contact-email",
+    "build": "next build && tsx scripts/generate-sitemap.ts && npm run check:contact-email",
     "check:contact-email": "tsx scripts/check-contact-email.ts",
     "start": "next start",
     "lint": "next lint",

@@ -13,7 +13,11 @@ export type ValidationEventName =
   | "email_draft_generated"
   | "template_downloaded"
   | "case_demo_started"
-  | "diagnosis_feedback_recorded";
+  | "diagnosis_feedback_recorded"
+  | "tool_calculated"
+  | "benchmark_filtered"
+  | "embed_copied"
+  | "android_app_cta_clicked";
 
 type SharedProperties = {
   page_path?: string;
@@ -44,6 +48,10 @@ export type ValidationEventProperties = {
     driver_clarity?: "clear" | "partly-clear" | "unclear";
     next_check?: "impressions" | "match-fill" | "country-mix" | "placement" | "ad-source" | "time-of-day" | "ecpm" | "not-sure";
   };
+  tool_calculated: SharedProperties & { tool_name?: string; lang?: "en" | "zh" };
+  benchmark_filtered: SharedProperties & { filter_type?: string; filter_value?: string };
+  embed_copied: SharedProperties;
+  android_app_cta_clicked: SharedProperties;
 };
 
 type SafeEventProperties = Record<string, string | number | undefined>;
@@ -59,7 +67,11 @@ const allowedProperties: Record<ValidationEventName, readonly string[]> = {
   email_draft_generated: ["page_path", "source_cta", "form_source"],
   template_downloaded: ["page_path", "source_cta", "template_type"],
   case_demo_started: ["page_path", "source_cta", "case_type"],
-  diagnosis_feedback_recorded: ["page_path", "source_cta", "usefulness", "driver_clarity", "next_check"]
+  diagnosis_feedback_recorded: ["page_path", "source_cta", "usefulness", "driver_clarity", "next_check"],
+  tool_calculated: ["page_path", "source_cta", "tool_name", "lang"],
+  benchmark_filtered: ["page_path", "source_cta", "filter_type", "filter_value"],
+  embed_copied: ["page_path", "source_cta"],
+  android_app_cta_clicked: ["page_path", "source_cta"]
 };
 
 declare global {
