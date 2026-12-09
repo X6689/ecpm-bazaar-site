@@ -21,7 +21,8 @@ export default function ZhBenchmarksIndexPage() {
         data={[
           datasetSchema({
             name: "2027 全球 50 国移动广告 eCPM 基准指数（中文版）",
-            description: "覆盖 50 个国家/地区、iOS 与 Android 双端及 5 种核心广告格式的 2027 移动广告 eCPM 参考基准。",
+            description:
+              "2027 年全球 50 个主要出海国家与地区的移动应用及手游广告 eCPM 参考数据集，完整覆盖 iOS 与 Android 双端、激励视频/插屏/开屏/原生/横幅 5 大核心广告格式、相对美国市场折算系数以及 Q1 1 月回落与 Q4 旺季波动规律，适用于 AdMob、AppLovin MAX、Unity LevelPlay 与 TopOn 变现诊断。",
             path: "/zh/ecpm-benchmarks/",
             spatialCoverage: "Global (50 Countries)",
             inLanguage: "zh-Hans"

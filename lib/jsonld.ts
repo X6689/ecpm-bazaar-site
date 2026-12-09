@@ -1,7 +1,7 @@
 import { googlePlayUrl, publicContactEmail } from "./site-contact";
 import { siteUrl } from "./site-metadata";
 
-export const SITE_LAST_MODIFIED = "2026-12-08";
+export const SITE_LAST_MODIFIED = "2026-12-09";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).toString();
@@ -105,7 +105,12 @@ export function datasetSchema(input: {
     dateModified: SITE_LAST_MODIFIED,
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
-    creator: { "@id": `${absoluteUrl("/")}#organization` },
+    creator: {
+      "@type": "Organization",
+      "@id": `${absoluteUrl("/")}#organization`,
+      name: "eCPM Bazaar",
+      url: absoluteUrl("/")
+    },
     keywords: input.keywords ?? [
       "mobile ad eCPM",
       "2027 eCPM benchmarks",

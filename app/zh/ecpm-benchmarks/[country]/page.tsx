@@ -51,7 +51,7 @@ export default function ZhCountryBenchmarkPage({ params }: ZhCountryProps) {
         data={[
           datasetSchema({
             name: `2027 ${c.nameZh} 移动广告 eCPM 基准（iOS & Android）`,
-            description: `${c.nameZh} 2027 年 5 种广告格式 iOS 与 Android eCPM 参考区间与季节系数。`,
+            description: `2027 年${c.nameZh}（${c.nameEn}，${c.code}，${c.tier}）移动应用与手游广告 eCPM 基准数据集：覆盖 iOS 与 Android 双端、激励视频（iOS 中位 $${c.ios.rewarded.mid.toFixed(2)} / Android 中位 $${c.android.rewarded.mid.toFixed(2)}）、插屏、开屏、原生与横幅 5 大广告格式参考区间，以及 1 月 Q1 季节回落（${c.q1DropPct}%）与 Q4 旺季涨幅（+${c.q4LiftPct}%），适用于 AdMob、AppLovin MAX 与 TopOn 变现分析。`,
             path: `/zh/ecpm-benchmarks/${c.slug}/`,
             spatialCoverage: c.nameEn,
             inLanguage: "zh-Hans"

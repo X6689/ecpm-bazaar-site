@@ -72,8 +72,14 @@ function main() {
     }
     for (const m of ldMatches) {
       try {
-        JSON.parse(m[1]);
+        const parsed = JSON.parse(m[1]) as Record<string, unknown>;
         totalJsonLd += 1;
+        if (parsed["@type"] === "Dataset") {
+          const desc = typeof parsed.description === "string" ? parsed.description : "";
+          if (desc.length < 60 || desc.length > 5000) {
+            errors.push(`Invalid Dataset description length (${desc.length} chars, must be 50-5000) on ${route}`);
+          }
+        }
       } catch (ex) {
         errors.push(`Invalid JSON-LD on ${route}: ${(ex as Error).message}`);
       }
