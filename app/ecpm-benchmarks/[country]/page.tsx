@@ -7,6 +7,7 @@ import {
   PILOT_COUNTRIES_2027,
   type AdFormatKey
 } from "@/lib/ecpm-benchmarks-2027";
+import { COUNTRY_DEEP_PROFILES_2027 } from "@/lib/ecpm-country-deep-profiles";
 import { breadcrumbSchema, datasetSchema, faqPageSchema } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/site-metadata";
 import { GrowthPageFrame } from "../../components/growth-page-frame";
@@ -31,7 +32,7 @@ export function generateMetadata({ params }: CountryPageProps): Metadata {
 
   return pageMetadata(
     `${c.nameEn} Mobile Ad eCPM Benchmarks (2027): iOS vs Android (AdMob, MAX, Unity)`,
-    `2027 ${c.nameEn} (${c.code}) mobile ad eCPM rates: Rewarded Video iOS $${c.ios.rewarded.mid.toFixed(2)} / Android $${c.android.rewarded.mid.toFixed(2)}, Interstitial, App Open, Native & Banner + Q1/Q4 seasonality & calculator.`,
+    `2027 ${c.nameEn} (${c.code}) mobile ad eCPM rates: Rewarded Video iOS $${c.ios.rewarded.mid.toFixed(2)} / Android $${c.android.rewarded.mid.toFixed(2)}, UA CPI payback, mediation mix, local seasonality & calculator.`,
     `/ecpm-benchmarks/${c.slug}/`,
     {
       enPath: `/ecpm-benchmarks/${c.slug}/`,
@@ -42,23 +43,25 @@ export function generateMetadata({ params }: CountryPageProps): Metadata {
 
 export default function CountryBenchmarkPage({ params }: CountryPageProps) {
   const c = getCountryBenchmark(params.country);
-  if (!c || !c.isPilotPage) {
+  const profile = c ? COUNTRY_DEEP_PROFILES_2027[c.slug] : undefined;
+  if (!c || !c.isPilotPage || !profile) {
     notFound();
   }
 
-  const siblingCountries = PILOT_COUNTRIES_2027.filter((other) => other.slug !== c.slug).slice(0, 6);
+  // Pick 3 closest peer markets (same region/tier first) instead of repeating the same top-6 cards everywhere
+  const siblingCountries = PILOT_COUNTRIES_2027.filter((other) => other.slug !== c.slug)
+    .sort((a, b) => {
+      const scoreA = (a.region === c.region ? 2 : 0) + (a.tier === c.tier ? 1 : 0);
+      const scoreB = (b.region === c.region ? 2 : 0) + (b.tier === c.tier ? 1 : 0);
+      return scoreB - scoreA || Math.abs(a.usIndexPct - c.usIndexPct) - Math.abs(b.usIndexPct - c.usIndexPct);
+    })
+    .slice(0, 3);
+
   const faqs = [
+    ...profile.uniqueFaqEn,
     {
       question: `What is the average Rewarded Video eCPM in ${c.nameEn} in 2027?`,
-      answer: `In 2027, directional Rewarded Video eCPMs in ${c.nameEn} (${c.tier}) average $${c.ios.rewarded.mid.toFixed(2)} on iOS (range $${c.ios.rewarded.low.toFixed(2)}–$${c.ios.rewarded.high.toFixed(2)}) and $${c.android.rewarded.mid.toFixed(2)} on Android (range $${c.android.rewarded.low.toFixed(2)}–$${c.android.rewarded.high.toFixed(2)}).`
-    },
-    {
-      question: `How much does ${c.nameEn} eCPM drop in January Q1?`,
-      answer: `${c.nameEn} mobile ad eCPMs typically pull back around ${c.q1DropPct}% in early January compared to December peaks, and surge roughly +${c.q4LiftPct}% during Q4 holiday auctions.`
-    },
-    {
-      question: `How does ${c.nameEn} compare to US mobile ad eCPMs?`,
-      answer: `${c.nameEn} monetizes at roughly ${c.usIndexPct}% of United States iOS rewarded eCPM levels. Always separate ${c.nameEn} from global blended averages when diagnosing revenue drops.`
+      answer: `In 2027, directional Rewarded Video eCPMs in ${c.nameEn} (${c.tier}) average $${c.ios.rewarded.mid.toFixed(2)} on iOS (range $${c.ios.rewarded.low.toFixed(2)}–$${c.ios.rewarded.high.toFixed(2)}) and $${c.android.rewarded.mid.toFixed(2)} on Android (range $${c.android.rewarded.low.toFixed(2)}–$${c.android.rewarded.high.toFixed(2)}), tracking at roughly ${c.usIndexPct}% of US iOS rates.`
     }
   ];
 
@@ -68,7 +71,7 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
         data={[
           datasetSchema({
             name: `${c.nameEn} 2027 Mobile Ad eCPM Benchmarks (iOS & Android)`,
-            description: `2027 directional mobile ad eCPM ranges for ${c.nameEn} across Rewarded Video, Interstitial, App Open, Native, and Banner formats.`,
+            description: `2027 directional mobile ad eCPM benchmarks for ${c.nameEn} (${c.code}, ${c.tier}) covering iOS ($${c.ios.rewarded.mid.toFixed(2)} RV) and Android ($${c.android.rewarded.mid.toFixed(2)} RV), 5 ad formats, UA CPI economics, mediation stacks, and local seasonal demand cycles.`,
             path: `/ecpm-benchmarks/${c.slug}/`,
             spatialCoverage: c.nameEn
           }),
@@ -94,18 +97,18 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
         <header className="growth-hero">
           <p className="growth-eyebrow">
             <Globe2 size={14} aria-hidden="true" />
-            {c.code} · {c.tier} · {c.region} · 2027 Benchmark
+            {c.code} · {c.tier} · {c.region} · 2027 Market Intelligence
           </p>
           <h1>
             {c.nameEn} Mobile Ad eCPM Benchmarks (2027): iOS vs Android
           </h1>
           <p className="growth-hero-lede">{c.notesEn}</p>
           <div className="growth-meta-strip">
-            <span className="growth-meta-pill">iOS Rewarded Mid: ${c.ios.rewarded.mid.toFixed(2)}</span>
-            <span className="growth-meta-pill">Android Rewarded Mid: ${c.android.rewarded.mid.toFixed(2)}</span>
+            <span className="growth-meta-pill">iOS RV Mid: ${c.ios.rewarded.mid.toFixed(2)}</span>
+            <span className="growth-meta-pill">Android RV Mid: ${c.android.rewarded.mid.toFixed(2)}</span>
             <span className="growth-meta-pill">Index vs US: {c.usIndexPct}%</span>
-            <span className="growth-meta-pill">Jan Q1 Shift: {c.q1DropPct}%</span>
-            <span className="growth-meta-pill">Q4 Peak Lift: +{c.q4LiftPct}%</span>
+            <span className="growth-meta-pill">iOS CPI: {profile.cpiRangeIos}</span>
+            <span className="growth-meta-pill">Android CPI: {profile.cpiRangeAndroid}</span>
           </div>
         </header>
 
@@ -114,15 +117,15 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
           <div tabIndex={0} role="region" aria-labelledby="format-table-caption" className="benchmark-table-wrapper">
             <table className="benchmark-table">
               <caption id="format-table-caption">
-                2027 {c.nameEn} ({c.code}) eCPM by Ad Format — iOS vs Android (USD per 1,000 impressions)
+                2027 {c.nameEn} ({c.code}) eCPM by Ad Format — iOS vs Android (USD / 1,000 impressions)
               </caption>
               <thead>
                 <tr>
                   <th scope="col">Ad Format</th>
                   <th scope="col">iOS Midpoint</th>
-                  <th scope="col">iOS Typical Range</th>
+                  <th scope="col">iOS Range</th>
                   <th scope="col">Android Midpoint</th>
-                  <th scope="col">Android Typical Range</th>
+                  <th scope="col">Android Range</th>
                 </tr>
               </thead>
               <tbody>
@@ -132,13 +135,13 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
                     <td data-label="iOS Midpoint">
                       <strong>${c.ios[fk].mid.toFixed(2)}</strong>
                     </td>
-                    <td data-label="iOS Typical Range">
+                    <td data-label="iOS Range">
                       ${c.ios[fk].low.toFixed(2)} – ${c.ios[fk].high.toFixed(2)}
                     </td>
                     <td data-label="Android Midpoint">
                       <strong>${c.android[fk].mid.toFixed(2)}</strong>
                     </td>
-                    <td data-label="Android Typical Range">
+                    <td data-label="Android Range">
                       ${c.android[fk].low.toFixed(2)} – ${c.android[fk].high.toFixed(2)}
                     </td>
                   </tr>
@@ -148,33 +151,46 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
           </div>
         </section>
 
-        {/* Seasonality Bar */}
+        {/* Country-Specific Market Structure, UA Payback & Mediation Stack */}
         <section className="prose-panel">
-          <h2>{c.nameEn} 2027 Quarterly Seasonality Profile</h2>
+          <h2>{c.nameEn} Market Structure, UA CPI &amp; Mediation Stack (2027)</h2>
+          <p>
+            <strong>OS &amp; Device Mix:</strong> {profile.osShareEn}
+          </p>
+          <p>
+            <strong>UA CPI vs. Ad-Revenue Payback ({profile.cpiRangeIos} iOS / {profile.cpiRangeAndroid} Android):</strong>{" "}
+            {profile.paybackNoteEn}
+          </p>
+          <p>
+            <strong>Recommended Demand Partners in {c.nameEn}:</strong> {profile.mediationStack.join(" · ")}.{" "}
+            {profile.mediationStrategyEn}
+          </p>
+          <p>
+            <strong>Privacy, Consent &amp; Store Compliance:</strong> {profile.regulationAndPrivacyEn}
+          </p>
+        </section>
+
+        {/* Country-Unique Local Calendar & Pitfalls */}
+        <section className="prose-panel">
+          <h2>{c.nameEn} 2027 Local Demand Calendar &amp; Peak Windows</h2>
           <div className="season-bar-grid">
-            <div className="season-card">
-              <span>Q1 (Jan–Mar)</span>
-              <strong>{c.q1DropPct}%</strong>
-              <small>Post-holiday budget reset hits Jan 1–20; recovery builds into late March.</small>
-            </div>
-            <div className="season-card">
-              <span>Q2 (Apr–Jun)</span>
-              <strong>Baseline</strong>
-              <small>Stable performance UA spending; best window for clean mediation A/B tests.</small>
-            </div>
-            <div className="season-card">
-              <span>Q3 (Jul–Sep)</span>
-              <strong>+4% to +8%</strong>
-              <small>Summer gaming engagement + back-to-school brand ramp in late August/September.</small>
-            </div>
-            <div className="season-card">
-              <span>Q4 (Oct–Dec)</span>
-              <strong>+{c.q4LiftPct}%</strong>
-              <small>Black Friday, Cyber Monday, and December holiday budgets push peak auctions.</small>
-            </div>
+            {profile.localCalendarEn.map((slot) => (
+              <div className="season-card" key={slot.window}>
+                <span>{slot.window}</span>
+                <strong>{slot.delta}</strong>
+                <small>{slot.detail}</small>
+              </div>
+            ))}
           </div>
 
-          <h3>Monetization Pitfalls &amp; Diagnostic Tips Specific to {c.nameEn}</h3>
+          <h3>3-Step {c.nameEn} Floor &amp; Auction Playbook</h3>
+          <ol>
+            {profile.playbookEn.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+
+          <h3>Common Diagnostic Pitfalls in {c.nameEn}</h3>
           <ul>
             {c.pitfallsEn.map((tip) => (
               <li key={tip}>{tip}</li>
@@ -182,17 +198,17 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
           </ul>
         </section>
 
-        {/* Pre-filled Interactive Calculator */}
+        {/* Country-Locked Interactive Estimator (Zero 50-Country Dropdown Bloat) */}
         <section aria-labelledby="country-calc-h">
-          <h2 id="country-calc-h" style={{ fontSize: "1.35rem", marginBottom: 14, color: "#0f172a" }}>
-            Estimate Your {c.nameEn} Ad Revenue (Pre-Filled 2027 Calculator)
+          <h2 id="country-calc-h" style={{ fontSize: "1.3rem", marginBottom: 14, color: "#0f172a" }}>
+            {c.nameEn} 2027 Ad Revenue Estimator
           </h2>
-          <EcpmCalculatorWidget lang="en" defaultCountrySlug={c.slug} />
+          <EcpmCalculatorWidget lang="en" defaultCountrySlug={c.slug} lockedCountrySlug={c.slug} />
         </section>
 
-        {/* FAQ & Sibling Internal Links */}
+        {/* Country-Specific FAQs */}
         <section className="prose-panel">
-          <h2>Frequently Asked Questions — {c.nameEn} eCPM</h2>
+          <h2>{c.nameEn} eCPM Questions &amp; Troubleshooting</h2>
           {faqs.map((f) => (
             <div key={f.question}>
               <p>
@@ -201,20 +217,20 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
               <p>{f.answer}</p>
             </div>
           ))}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 6 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 8 }}>
             <a className="growth-btn growth-btn-primary" href="/tools/revenue-drop-decomposer/">
-              Diagnose a {c.nameEn} Revenue Drop
+              Decompose a {c.nameEn} Revenue Drop
             </a>
             <a className="growth-btn" href="/ecpm-benchmarks/">
               <BarChart3 size={16} aria-hidden="true" />
-              Back to All 50 Countries
+              All 50 Countries Index
             </a>
           </div>
         </section>
 
         <section aria-labelledby="compare-other-geos">
           <h2 id="compare-other-geos" style={{ fontSize: "1.2rem", marginBottom: 12, color: "#0f172a" }}>
-            Compare Other 2027 Markets
+            Closest Peer Markets to {c.nameEn}
           </h2>
           <div className="growth-card-grid">
             {siblingCountries.map((other) => (
@@ -224,10 +240,10 @@ export default function CountryBenchmarkPage({ params }: CountryPageProps) {
                 </span>
                 <h3>{other.nameEn} 2027 eCPM</h3>
                 <p>
-                  Rewarded iOS ${other.ios.rewarded.mid.toFixed(2)} · Android ${other.android.rewarded.mid.toFixed(2)} ({other.usIndexPct}% of US)
+                  iOS ${other.ios.rewarded.mid.toFixed(2)} · Android ${other.android.rewarded.mid.toFixed(2)} ({other.usIndexPct}% of US)
                 </p>
                 <a className="growth-card-link" href={`/ecpm-benchmarks/${other.slug}/`}>
-                  View {other.nameEn}
+                  Compare {other.nameEn}
                   <ArrowRight size={14} aria-hidden="true" />
                 </a>
               </article>

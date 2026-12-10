@@ -1,7 +1,7 @@
 import { googlePlayUrl, publicContactEmail } from "./site-contact";
 import { siteUrl } from "./site-metadata";
 
-export const SITE_LAST_MODIFIED = "2026-12-09";
+export const SITE_LAST_MODIFIED = "2026-12-10";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).toString();

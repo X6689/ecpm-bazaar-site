@@ -14,16 +14,19 @@ import { calculateAdRevenue } from "@/lib/monetization-math";
 type EcpmCalculatorWidgetProps = {
   lang?: Lang;
   defaultCountrySlug?: string;
+  lockedCountrySlug?: string;
 };
 
 const FORMAT_KEYS: AdFormatKey[] = ["rewarded", "interstitial", "appOpen", "native", "banner"];
 
 export function EcpmCalculatorWidget({
   lang = "en",
-  defaultCountrySlug = "united-states"
+  defaultCountrySlug = "united-states",
+  lockedCountrySlug
 }: EcpmCalculatorWidgetProps) {
   const baseId = useId();
-  const [countrySlug, setCountrySlug] = useState(defaultCountrySlug);
+  const isLocked = Boolean(lockedCountrySlug);
+  const [countrySlug, setCountrySlug] = useState(lockedCountrySlug ?? defaultCountrySlug);
   const [platform, setPlatform] = useState<PlatformKey>("ios");
   const [format, setFormat] = useState<AdFormatKey>("rewarded");
   const [dau, setDau] = useState("25000");
@@ -63,36 +66,62 @@ export function EcpmCalculatorWidget({
     <div className="tool-workspace">
       <form className="tool-card" aria-labelledby={`${baseId}-title`} onSubmit={(e) => e.preventDefault()}>
         <h2 id={`${baseId}-title`}>
-          {lang === "zh" ? "2027 移动广告 eCPM 与收入测算参数" : "2027 Mobile Ad eCPM & Revenue Inputs"}
+          {isLocked
+            ? lang === "zh"
+              ? `${country.nameZh} (${country.code}) 广告变现测算`
+              : `${country.nameEn} (${country.code}) Revenue Estimator`
+            : lang === "zh"
+              ? "2027 移动广告 eCPM 与收入测算参数"
+              : "2027 Mobile Ad eCPM & Revenue Inputs"}
         </h2>
         <p className="tool-subtitle">
-          {lang === "zh"
-            ? "选择目标国家、平台与广告格式，自动带入 2027 行业中位 eCPM，也可手动覆盖为你自己的实测 eCPM。"
-            : "Pick any of 50 countries, OS, and format to load 2027 directional eCPM benchmarks, or enter your own eCPM."}
+          {isLocked
+            ? lang === "zh"
+              ? `已锁定${country.nameZh} 2027 中位基准，可切换双端/格式或输入实测 eCPM。`
+              : `Pre-calibrated to ${country.nameEn} 2027 midpoints — adjust OS, format, DAU, or custom eCPM.`
+            : lang === "zh"
+              ? "选择目标国家、平台与广告格式，自动带入 2027 行业中位 eCPM，也可手动覆盖为你自己的实测 eCPM。"
+              : "Pick any of 50 countries, OS, and format to load 2027 directional eCPM benchmarks, or enter your own eCPM."}
         </p>
 
         <fieldset className="tool-fieldset">
           <legend>{lang === "zh" ? "市场与广告格式" : "Market & Ad Format"}</legend>
           <div className="tool-field-grid">
-            <div className="tool-field">
-              <label htmlFor={`${baseId}-country`}>{lang === "zh" ? "国家 / 地区（50 国）" : "Country (50 Markets)"}</label>
-              <select
-                id={`${baseId}-country`}
-                name="country"
-                className="tool-select"
-                value={countrySlug}
-                onChange={(e) => {
-                  setCountrySlug(e.target.value);
-                  setCustomEcpm("");
-                }}
-              >
-                {ECPM_BENCHMARKS_2027.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {lang === "zh" ? `${c.nameZh} (${c.code} · ${c.tier})` : `${c.nameEn} (${c.code} · ${c.tier})`}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {isLocked ? (
+              <div className="tool-field">
+                <span style={{ fontSize: "0.88rem", fontWeight: 600, color: "#1e293b" }}>
+                  {lang === "zh" ? "当前国家" : "Target Market"}
+                </span>
+                <div className="tool-input" style={{ background: "#f8fafc", fontWeight: 700, color: "#0f172a" }}>
+                  {lang === "zh" ? `${country.nameZh} (${country.code} · ${country.tier})` : `${country.nameEn} (${country.code} · ${country.tier})`}
+                </div>
+                <span className="tool-field-hint">
+                  <a href={lang === "zh" ? "/zh/tools/ecpm-calculator/" : "/tools/ecpm-calculator/"} style={{ color: "#1d4ed8", textDecoration: "underline" }}>
+                    {lang === "zh" ? "对比全部 50 国 →" : "Compare all 50 countries →"}
+                  </a>
+                </span>
+              </div>
+            ) : (
+              <div className="tool-field">
+                <label htmlFor={`${baseId}-country`}>{lang === "zh" ? "国家 / 地区（50 国）" : "Country (50 Markets)"}</label>
+                <select
+                  id={`${baseId}-country`}
+                  name="country"
+                  className="tool-select"
+                  value={countrySlug}
+                  onChange={(e) => {
+                    setCountrySlug(e.target.value);
+                    setCustomEcpm("");
+                  }}
+                >
+                  {ECPM_BENCHMARKS_2027.map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {lang === "zh" ? `${c.nameZh} (${c.code} · ${c.tier})` : `${c.nameEn} (${c.code} · ${c.tier})`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="tool-field">
               <label htmlFor={`${baseId}-format`}>{lang === "zh" ? "广告格式" : "Ad Format"}</label>
               <select
@@ -225,21 +254,23 @@ export function EcpmCalculatorWidget({
           </div>
         </div>
 
-        <div className="verdict-box">
-          <strong>{lang === "zh" ? "2027 市场观察：" : "2027 Market Note: "}</strong>
-          {lang === "zh" ? country.notesZh : country.notesEn}
-          {country.isPilotPage ? (
-            <div style={{ marginTop: 10 }}>
-              <a
-                href={lang === "zh" ? `/zh/ecpm-benchmarks/${country.slug}/` : `/ecpm-benchmarks/${country.slug}/`}
-                style={{ color: "#93c5fd", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}
-              >
-                {lang === "zh" ? `查看 ${country.nameZh} 2027 完整 5 格式基准与避坑指南` : `Open full ${country.nameEn} 2027 eCPM benchmark report`}
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          ) : null}
-        </div>
+        {!isLocked ? (
+          <div className="verdict-box">
+            <strong>{lang === "zh" ? "2027 市场观察：" : "2027 Market Note: "}</strong>
+            {lang === "zh" ? country.notesZh : country.notesEn}
+            {country.isPilotPage ? (
+              <div style={{ marginTop: 10 }}>
+                <a
+                  href={lang === "zh" ? `/zh/ecpm-benchmarks/${country.slug}/` : `/ecpm-benchmarks/${country.slug}/`}
+                  style={{ color: "#93c5fd", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}
+                >
+                  {lang === "zh" ? `查看 ${country.nameZh} 2027 完整 5 格式基准与避坑指南` : `Open full ${country.nameEn} 2027 eCPM benchmark report`}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );

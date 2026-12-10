@@ -2,7 +2,7 @@ import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const SITE_ORIGIN = "https://ecpmbazaar.com";
-const LASTMOD = "2026-12-08";
+const LASTMOD = "2026-12-10";
 const OUT_DIR = join(process.cwd(), "out");
 
 function walkHtmlRoutes(dir: string, acc: string[] = []): string[] {
